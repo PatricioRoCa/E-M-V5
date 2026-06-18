@@ -55,9 +55,20 @@ Responde de forma clara, educativa y breve.
 
     const data = await response.json();
 
+    console.log("RESPUESTA GEMINI:", JSON.stringify(data));
+
+    if (data.error) {
+      return {
+        statusCode: 200,
+        body: JSON.stringify({
+          answer: `ERROR GEMINI: ${data.error.message}`
+        })
+      };
+    }
+
     const answer =
       data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-      "No pude generar una respuesta.";
+      "Respuesta vacía de Gemini.";
 
     return {
       statusCode: 200,
@@ -73,7 +84,7 @@ Responde de forma clara, educativa y breve.
     return {
       statusCode: 500,
       body: JSON.stringify({
-        error: error.message
+        answer: `ERROR SERVIDOR: ${error.message}`
       })
     };
 
